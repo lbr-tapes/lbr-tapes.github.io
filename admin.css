@@ -1,0 +1,54 @@
+/* Admin panel styles (uses the colors from style.css) */
+.admin-bar { background: var(--ink); color: var(--white); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1rem; position: sticky; top: 0; z-index: 5; }
+.admin-bar strong { font-family: var(--heading); font-size: 1.5rem; letter-spacing: .02em; }
+.admin-bar a, .admin-bar button { color: var(--white); background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: .35rem .8rem; font: 600 .95rem var(--body); text-decoration: none; cursor: pointer; margin-left: .4rem; }
+.admin-main { width: min(760px, 94%); margin: 1.2rem auto 4rem; }
+.admin .panel { margin-bottom: 1rem; }
+.admin .login { max-width: 420px; margin: 2rem auto; }
+.admin .login label, .admin-form label { margin-top: .9rem; }
+.admin .login button, .admin-form .actions { margin-top: 1.2rem; }
+
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.list-head h2 { margin: 0; }
+.item { display: flex; gap: .9rem; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem; margin-bottom: .7rem; }
+.item .thumb { width: 64px; height: 64px; flex: none; border-radius: 8px; background: var(--bg); object-fit: contain; display: grid; place-items: center; color: var(--muted); font-size: .75rem; }
+.item .info { flex: 1; min-width: 0; }
+.item .info strong { display: block; overflow-wrap: anywhere; }
+.item .info span { color: var(--muted); font-size: .92rem; }
+.item .buttons { display: flex; flex-direction: column; gap: .4rem; }
+.item .buttons .button { padding: .35rem .8rem; font-size: .9rem; }
+.badge-hidden { display: inline-block; background: var(--warn); color: var(--white); font-size: .75rem; font-weight: 700; border-radius: 6px; padding: .05rem .45rem; margin-left: .4rem; }
+.button-danger { background: var(--white); color: var(--bad); border-color: var(--bad); }
+.button-danger:hover { background: var(--bad); border-color: var(--bad); color: var(--white); }
+
+.admin-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.admin-form textarea { min-height: 96px; }
+.admin-form .check { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; }
+.admin-form .check input { width: auto; }
+.admin-form .hint { color: var(--muted); font-size: .88rem; margin: .25rem 0 0; }
+.admin-form .preview { max-width: 160px; max-height: 160px; margin-top: .5rem; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.admin-form .actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.admin-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ink); color: var(--white); padding: .7rem 1.2rem; border-radius: 8px; z-index: 20; max-width: 92%; }
+.admin-toast.bad { background: var(--bad); }
+
+/* Tabs and orders */
+.admin-tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.admin-tabs button { flex: 1; padding: .6rem; font: 700 1rem var(--body); border: 2px solid var(--ink); border-radius: 8px; background: var(--white); color: var(--ink); cursor: pointer; }
+.admin-tabs button.on { background: var(--ink); color: var(--white); }
+.order { background: var(--white); border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: var(--radius); padding: .9rem 1rem; margin-bottom: .8rem; }
+.order.done { border-left-color: var(--good); opacity: .75; }
+.order-head { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; color: var(--muted); }
+.order-head strong { color: var(--ink); }
+.order p { margin: .25rem 0; overflow-wrap: anywhere; }
+.order-items { margin: .5rem 0; padding-left: 1.2rem; }
+.order-foot { display: flex; justify-content: space-between; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .6rem; }
+.order-foot .button { padding: .4rem .9rem; font-size: .95rem; }
+.order-filter { margin-top: -.3rem; }
+.order-filter button { font-size: .92rem; padding: .5rem .3rem; }
+.order-buttons { display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Sizes in the product form */
+.sizes-box { margin: 1rem 0; padding: .8rem; background: var(--white); border: 1px dashed var(--line); border-radius: var(--radius); }
+.size-row { border: 2px solid var(--line); border-radius: var(--radius); padding: .6rem .8rem .8rem; margin: .6rem 0; background: #fafafa; }
+.s-total { font-weight: 700; color: var(--ink); min-height: 1.2em; }
+#fixed-fields[hidden] { display: none; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cf1b21">
+  <link rel="icon" href="logo.png">
+  <title>Order on WhatsApp | LBR Associates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261018">
+</head>
+<body data-page="checkout">
+<div id="site-header"></div>
+<div class="page-title"><div class="container"><h1>Order on WhatsApp</h1></div></div>
+<main class="section"><div class="container" id="checkout-box">
+  <div class="checkout-grid">
+    <form class="panel" id="checkout-form">
+      <h2>Delivery details</h2>
+      <div class="form-grid">
+        <div class="full"><label for="name">Name</label><input id="name" name="name" required maxlength="100" autocomplete="name"></div>
+        <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="tel"></div>
+        <div class="full"><label for="address">Address</label><textarea id="address" name="address" rows="2" required maxlength="300"></textarea></div>
+        <div><label for="city">City</label><input id="city" name="city" required></div>
+        <div><label for="state">State</label><input id="state" name="state" required></div>
+        <div><label for="pincode">Pincode</label><input id="pincode" name="pincode" required inputmode="numeric" maxlength="6"></div>
+      </div>
+      <p class="form-message" id="form-message" role="alert"></p>
+      <button class="button" type="submit" style="margin-top:1rem">Send order on WhatsApp</button>
+      <p class="muted" style="margin-top:.8rem">Your order opens as a ready-made WhatsApp message. We confirm the price, payment and delivery with you there.</p>
+    </form>
+    <div class="panel"><h2>Your order</h2><div id="order-summary"></div></div>
+  </div>
+</div></main>
+<div id="site-footer"></div>
+<script src="config.js?v=20261018"></script>
+<script src="api.js?v=20261018"></script>
+<script src="app.js?v=20261018"></script>
+<script src="checkout.js?v=20261018"></script>
+</body>
+</html>

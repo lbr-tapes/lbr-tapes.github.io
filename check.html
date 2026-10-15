@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site check | LBR Associates</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 1rem; background: #f3f4f6; color: #1f2937; }
+    h1 { font-size: 1.4rem; margin: .2rem 0 1rem; }
+    .row { background: #fff; border-radius: 10px; padding: .7rem .9rem; margin-bottom: .5rem; border-left: 6px solid #9ca3af; }
+    .row.ok { border-color: #15803d; } .row.bad { border-color: #b91c1c; }
+    .row b { display: block; } .row small { color: #6b7280; } .fix { color: #b91c1c; font-weight: 600; display: block; margin-top: .2rem; }
+    #summary { font-weight: 700; padding: .8rem .9rem; border-radius: 10px; margin-bottom: 1rem; background: #e5e7eb; }
+    #summary.ok { background: #dcfce7; color: #14532d; } #summary.bad { background: #fee2e2; color: #7f1d1d; }
+  </style>
+  <script src="config.js"></script>
+</head>
+<body>
+  <h1>LBR site check</h1>
+  <div id="summary">Checking...</div>
+  <div id="results"></div>
+  <p><small>This page only reads your site. You can delete <b>check.html</b> from the host when everything is green.</small></p>
+  <script>
+    // Each file must contain its marker text. If not, the host is still serving an OLD copy of that file.
+    const FILES = [
+      ["checkout.js", "placeOrderOnServer", "Checkout saves the order and adds the order number"],
+      ["api.js", "placeOrderOnServer", "Sends the order to the Worker"],
+      ["cart.js", "cartKey", "Cart page"],
+      ["app.js", "product.sizes", "Cart helpers (sizes)"],
+      ["products.js", "SECTIONS", "Three product sections"],
+      ["admin.js", "add-size", "Admin delete, filter and sizes"],
+      ["style.css", "section-tabs", "Styles"],
+      ["index.html", "category-card", "Home page"],
+      ["products.html", "section-tabs", "Products page"],
+      ["checkout.html", "checkout.js?v=", "Checkout page loads the new checkout.js"],
+      ["admin.html", "admin.js?v=", "Admin page loads the new admin.js"],
+    ];
+    const results = document.getElementById("results");
+    let bad = 0;
+    function add(ok, title, detail, fix) {
+      if (!ok) bad++;
+      const d = document.createElement("div");
+      d.className = "row " + (ok ? "ok" : "bad");
+      const b = document.createElement("b"); b.textContent = (ok ? "✓ " : "✗ ") + title;
+      const s = document.createElement("small"); s.textContent = detail;
+      d.append(b, s);
+      if (!ok && fix) { const f = document.createElement("span"); f.className = "fix"; f.textContent = fix; d.append(f); }
+      results.append(d);
+    }
+    async function run() {
+      const base = location.href.replace(/[^/]*$/, "");
+      for (const [file, marker, what] of FILES) {
+        try {
+          const r = await fetch(base + file + "?check=" + Date.now(), { cache: "no-store" });
+          if (!r.ok) { add(false, file, what + " (HTTP " + r.status + ")", "This file is missing. Upload " + file + " to the same folder as check.html."); continue; }
+          const text = await r.text();
+          add(text.includes(marker), file, what, "OLD version on the host. Upload " + file + " again and replace the existing file.");
+        } catch (e) { add(false, file, what, "Could not load this file."); }
+      }
+      try {
+        const r = await fetch(base + "pvc-tape.jpg", { cache: "no-store" });
+        add(r.ok, "pvc-tape.jpg", "Backup picture for the home page", "Upload pvc-tape.jpg.");
+      } catch (e) { add(false, "pvc-tape.jpg", "Backup picture", "Upload pvc-tape.jpg."); }
+      if (typeof API_URL === "undefined") {
+        add(false, "config.js", "Backend address", "config.js is missing or wrong. Upload config.js.");
+      } else {
+        try {
+          const v = await (await fetch(API_URL + "/api/version", { cache: "no-store" })).json();
+          add(v.version === "box-pricing-5", "Worker (backend)", "Version: " + v.version, "The Worker is old. Paste the new worker.js in Cloudflare and tap Deploy.");
+        } catch (e) { add(false, "Worker (backend)", "Cannot reach " + API_URL + "/api/version", "Worker is old, offline, or its address in config.js is wrong. Paste the new worker.js in Cloudflare and Deploy."); }
+        try {
+          const p = await (await fetch(API_URL + "/api/products", { cache: "no-store" })).json();
+          add(Array.isArray(p), "Products from database", Array.isArray(p) ? p.length + " products loaded" : "Unexpected answer", "Check the Worker settings (SUPABASE_URL and key).");
+        } catch (e) { add(false, "Products from database", "Could not load", "Check the Worker and its settings."); }
+      }
+      const s = document.getElementById("summary");
+      s.className = bad ? "bad" : "ok";
+      s.textContent = bad ? bad + " problem" + (bad === 1 ? "" : "s") + " found. Fix the red lines below." : "Everything is correct. Orders will get an order number.";
+    }
+    run();
+  </script>
+</body>
+</html>
