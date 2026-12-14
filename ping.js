@@ -1,10 +1,10 @@
 // Keeps a Supabase free-tier project from being paused.
 // Runs a real query against the database (Node 18+ has fetch built in).
 
-const url = process.env.SUPABASE_URL || "https://ohxonutseddszjqcgnol.supabase.co";
+const url = process.env.SUPABASE_URL || "https://mirblkecylzcvxagieyn.supabase.co";
 const key =
   process.env.SUPABASE_ANON_KEY ||
-  "sb_publishable_q6c_j0UMk1gOM8juWZF0rg_BYprHjvR";
+  "sb_publishable_qZZbsO6QbX2nHyppwohHZg_m72q3waq";
 const table = process.env.SUPABASE_TABLE || "products";
 
 if (!url || !key || !table) {
